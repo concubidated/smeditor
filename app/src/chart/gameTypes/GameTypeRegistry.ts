@@ -269,3 +269,56 @@ GameTypeRegistry.register({
     vertical: [0, 2, 1, 4, 3, 5],
   },
 })
+
+GameTypeRegistry.register({
+  id: "smx-single",
+  numCols: 5,
+  columnWidths: [64, 64, 64, 64, 64],
+  columnNames: ["Left", "Down", "Center", "Up", "Right"],
+  gameLogic: new BasicGameLogic(),
+  parser: new BasicNotedataParser(),
+  editNoteTypes: ["Tap", "Mine", "Fake", "Lift"],
+  flipColumns: {
+    horizontal: [4, 1, 2, 3, 0],
+    vertical: [0, 3, 2, 1, 4],
+  },
+})
+
+GameTypeRegistry.register({
+  id: "smx-double6",
+  numCols: 6,
+  columnWidths: [64, 64, 64, 64, 64, 64],
+  columnNames: ["Left", "Center", "Right", "Left", "Center", "Right"],
+  gameLogic: new BasicGameLogic(),
+  parser: new BasicNotedataParser(),
+  editNoteTypes: ["Tap", "Mine", "Fake", "Lift"],
+  flipColumns: {
+    horizontal: [2, 1, 0, 5, 4, 3],
+    vertical: [0, 1, 2, 3, 4, 5],
+  },
+})
+
+GameTypeRegistry.register({
+  id: "smx-double10",
+  numCols: 10,
+  columnWidths: [64, 64, 64, 64, 64, 64, 64, 64, 64, 64],
+  columnNames: [
+    "Left",
+    "Down",
+    "Center",
+    "Up",
+    "Right",
+    "Left",
+    "Down",
+    "Center",
+    "Up",
+    "Right",
+  ],
+  gameLogic: new BasicGameLogic(),
+  parser: new BasicNotedataParser(),
+  editNoteTypes: ["Tap", "Mine", "Fake", "Lift"],
+  flipColumns: {
+    horizontal: [4, 1, 2, 3, 0, 9, 6, 7, 8, 5],
+    vertical: [0, 3, 2, 1, 4, 5, 8, 7, 6, 9],
+  },
+})

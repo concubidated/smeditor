@@ -272,4 +272,50 @@ export const STAGE_LAYOUTS: { [id: string]: StageLayout } = {
     [4, 5],
     [0, 1, 8, 9]
   ),
+  "smx-single": new StageLayout(
+    "smx-single",
+    [
+      { x: -1, y: 0, rotation: 0 }, // Left
+      { x: 0, y: -1, rotation: (Math.PI / 2) * 3 }, // Down
+      { x: 0, y: 0, rotation: Math.PI / 2 }, // Center
+      { x: 0, y: 1, rotation: Math.PI / 2 }, // Up
+      { x: 1, y: 0, rotation: Math.PI }, // Right
+    ],
+    [3],
+    [1],
+    [0, 4]
+  ),
+  "smx-double6": new StageLayout(
+    "smx-double6",
+    [
+      { x: -2.5, y: 0, rotation: 0 }, // P1 Left
+      { x: -1.5, y: 0, rotation: Math.PI / 2 }, // P1 Center
+      { x: -0.5, y: 0, rotation: Math.PI }, // P1 Right
+      { x: 0.5, y: 0, rotation: 0 }, // P2 Left
+      { x: 1.5, y: 0, rotation: Math.PI / 2 }, // P2 Center
+      { x: 2.5, y: 0, rotation: Math.PI }, // P2 Right
+    ],
+    [],
+    [],
+    [0, 2, 3, 5]
+  ),
+  "smx-double10": new StageLayout(
+    "smx-double10",
+    [
+      { x: -2.5, y: 0, rotation: 0 }, // P1 Left
+      { x: -1.5, y: -1, rotation: (Math.PI / 2) * 3 }, // P1 Down
+      { x: -1.5, y: 0, rotation: Math.PI / 2 }, // P1 Center
+      { x: -1.5, y: 1, rotation: Math.PI / 2 }, // P1 Up
+      { x: -0.5, y: 0, rotation: Math.PI }, // P1 Right
+
+      { x: 0.5, y: 0, rotation: 0 }, // P2 Left
+      { x: 1.5, y: -1, rotation: (Math.PI / 2) * 3 }, // P2 Down
+      { x: 1.5, y: 0, rotation: Math.PI / 2 }, // P2 Center
+      { x: 1.5, y: 1, rotation: Math.PI / 2 }, // P2 Up
+      { x: 2.5, y: 0, rotation: Math.PI }, // P2 Right
+    ],
+    [3, 8],
+    [1, 6],
+    [0, 4, 5, 9]
+  ),
 }

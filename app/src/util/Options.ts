@@ -138,6 +138,9 @@ export class DefaultOptions {
       "pump-versus": "default",
       "pump-couple": "default",
       "pump-halfdouble": "default",
+      "smx-single": "default",
+      "smx-double6": "default",
+      "smx-double10": "default",
     } as Record<string, string>,
   }
   static audio = {
@@ -161,6 +164,7 @@ export class DefaultOptions {
     defaultTimingCollections: {
       "dance-": "ITG",
       "pump-": "PUMP",
+      "smx-": "ITG",
     } as { [key: string]: string },
   }
   static performance = {

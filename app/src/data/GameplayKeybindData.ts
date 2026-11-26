@@ -381,4 +381,94 @@ export const GAMEPLAY_KEYBINDS: { [key: string]: GameplayKeybind[] } = {
       keys: ["G"],
     },
   ],
+  "smx-single": [
+    {
+      label: "Left",
+      keys: ["A"],
+    },
+    {
+      label: "Down",
+      keys: ["X"],
+    },
+    {
+      label: "Center",
+      keys: ["S"],
+    },
+    {
+      label: "Up",
+      keys: ["W"],
+    },
+    {
+      label: "Right",
+      keys: ["D"],
+    },
+  ],
+  "smx-double6": [
+    {
+      label: "P1 Left",
+      keys: ["A"],
+    },
+    {
+      label: "P1 Center",
+      keys: ["S"],
+    },
+    {
+      label: "P1 Right",
+      keys: ["D"],
+    },
+    {
+      label: "P2 Left",
+      keys: ["J"],
+    },
+    {
+      label: "P2 Center",
+      keys: ["K"],
+    },
+    {
+      label: "P2 Right",
+      keys: ["L"],
+    },
+  ],
+  "smx-double10": [
+    {
+      label: "P1 Left",
+      keys: ["A"],
+    },
+    {
+      label: "P1 Down",
+      keys: ["X"],
+    },
+    {
+      label: "P1 Center",
+      keys: ["S"],
+    },
+    {
+      label: "P1 Up",
+      keys: ["W"],
+    },
+    {
+      label: "P1 Right",
+      keys: ["D"],
+    },
+    {
+      label: "P2 Left",
+      keys: ["J"],
+    },
+    {
+      label: "P2 Down",
+      keys: [","],
+    },
+    {
+      label: "P2 Center",
+      keys: ["K"],
+    },
+    {
+      label: "P2 Up",
+      keys: ["I"],
+    },
+    {
+      label: "P2 Right",
+      keys: ["L"],
+    },
+  ],
 }

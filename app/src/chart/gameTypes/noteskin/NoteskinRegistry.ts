@@ -283,3 +283,11 @@ NoteskinRegistry.register({
   preview: new URL(`./pump/prime/preview.png`, import.meta.url).href,
   title: "Prime",
 })
+
+NoteskinRegistry.register({
+  id: "default",
+  gameTypes: ["smx-single", "smx-double6", "smx-double10"],
+  load: async () => (await import(`./smx/default/Noteskin`)).default,
+  preview: new URL(`./dance/default/preview.png`, import.meta.url).href,
+  title: "SMX Default",
+})
