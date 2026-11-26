@@ -220,7 +220,10 @@ export function ChartListDetails(props: ChartListDetailsOptions) {
             baseDir={baseDir.current}
             autoSelect={baseDir.current + "/" + (chart.music ?? sm.MUSIC)}
             value={chart.music ?? ""}
-            placeholder={sm.MUSIC}
+            placeholder={
+              sm.MUSIC ||
+              (props.sm.getBuzzer() !== undefined ? "(buzzer track)" : "")
+            }
             onChange={v => {
               handleMusicChange(v)
             }}

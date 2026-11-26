@@ -35,6 +35,8 @@ export class Simfile {
         let ssc_pair = false
         let ssc_notedata: { [key: string]: string } = {}
         const temp_charts = []
+        // Simplified SM files may use #BPM:120 instead of #BPMS:0=120
+        let pendingBpm: string | undefined
         for (const prop of props) {
           if ((prop[1] == "NOTEDATA" && type == "ssc") || ssc_pair) {
             ssc_pair = true
@@ -54,10 +56,19 @@ export class Simfile {
               TIMING_EVENT_NAMES.includes(prop[1] as TimingEventType)
             ) {
               this.timingData.parse(prop[1] as TimingType, prop[2])
+            } else if (prop[1] == "BPM") {
+              pendingBpm = prop[2].trim()
             } else {
               this.other_properties[prop[1]] = prop[2]
             }
           }
+        }
+
+        if (
+          pendingBpm !== undefined &&
+          this.timingData.getTimingData("BPMS").length == 0
+        ) {
+          this.timingData.parse("BPMS", `0.000=${pendingBpm}`)
         }
 
         this.charts = {}
@@ -245,6 +256,17 @@ export class Simfile {
       }
     }
     return str
+  }
+
+  /**
+   * Returns the raw `#BUZZER:` melody data if present.
+   * Buzzer tracks synthesize song audio from beat/frequency/duration notes,
+   * so no MUSIC file is required.
+   */
+  getBuzzer(): string | undefined {
+    const data = this.other_properties["BUZZER"]
+    if (data === undefined || data.trim() === "") return undefined
+    return data
   }
 
   usesChartTiming(): boolean {

@@ -67,7 +67,7 @@ export class ChartAudio {
 
   loaded: Promise<void>
 
-  constructor(data?: ArrayBuffer, type?: string) {
+  constructor(data?: ArrayBuffer | AudioBuffer, type?: string) {
     this.type = type ?? ""
     this._filters[0].gain.value = -25
     this._audioAnalyzer = this._audioContext.createAnalyser()
@@ -86,7 +86,11 @@ export class ChartAudio {
     this._loadedBuffer = this._audioContext.createBuffer(2, 1, 44100)
     this.initSource()
     this.loaded = new Promise(resolve => {
-      this.decodeData(data)
+      Promise.resolve()
+        .then(() => {
+          if (data instanceof AudioBuffer) return data
+          return this.decodeData(data)
+        })
         .then(buffer => {
           if (!buffer) return
           this._loadedBuffer = buffer
@@ -465,7 +469,7 @@ export class ChartAudio {
         resolve()
         return
       }
-      (async () => {
+      ;(async () => {
         try {
           resolve(await this._audioContext.decodeAudioData(data))
         } catch (e) {

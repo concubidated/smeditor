@@ -45,6 +45,7 @@ import {
 } from "../util/Util"
 import { FileHandler } from "../util/file-handler/FileHandler"
 import { ChartRenderer } from "./ChartRenderer"
+import { parseBuzzer, renderBuzzerAudio } from "./audio/BuzzerAudio"
 import { ChartAudio } from "./audio/ChartAudio"
 import { GameTypeRegistry } from "./gameTypes/GameTypeRegistry"
 import { NoteskinRegistry } from "./gameTypes/noteskin/NoteskinRegistry"
@@ -1010,8 +1011,11 @@ export class ChartManager {
     this.noChartTextA.visible = false
     this.noChartTextB.visible = false
 
-    if (this.loadedChart.getMusicPath() != this.lastSong) {
-      this.lastSong = this.loadedChart.getMusicPath()
+    const musicPath = this.loadedChart.getMusicPath()
+    const audioKey =
+      musicPath || (this.loadedSM.getBuzzer() !== undefined ? "__BUZZER__" : "")
+    if (audioKey != this.lastSong) {
+      this.lastSong = audioKey
       const audioPlaying = this.chartAudio.isPlaying()
       await this.loadAudio()
       if (audioPlaying) this.chartAudio.play()
@@ -1044,13 +1048,45 @@ export class ChartManager {
     this.chartAudio.stop()
     this.chartAudio?.destroy()
     const musicPath = this.loadedChart.getMusicPath()
+    const buzzerData = this.loadedSM.getBuzzer()
     WaterfallManager.create("Loading audio...")
+    const prevBeat = Math.max(0, this.beat)
+
+    // BUZZER tracks synthesize the song from note frequencies — no MUSIC file needed
+    if (musicPath == "" && buzzerData !== undefined) {
+      try {
+        const notes = parseBuzzer(buzzerData)
+        const buffer = await renderBuzzerAudio(
+          notes,
+          this.loadedChart.timingData
+        )
+        this.chartAudio = new ChartAudio(buffer)
+        this.chartAudio.onLoad(() => {
+          WaterfallManager.create("Loaded buzzer audio")
+        })
+      } catch (error) {
+        WaterfallManager.createFormatted(
+          "Failed to load audio: " + (error as Error).message,
+          "error"
+        )
+        this.chartAudio = new ChartAudio(undefined)
+      }
+      this.beat = prevBeat
+      this.chartAudio.onStop = () => {
+        this.assistTick.stop()
+        this.me_high.stop()
+        this.me_low.stop()
+      }
+      this.setNoteIndex()
+      EventHandler.emit("audioLoaded")
+      return
+    }
+
     if (musicPath == "") {
       WaterfallManager.createFormatted(
         "Failed to load audio: no audio file",
         "error"
       )
-      const prevBeat = Math.max(0, this.beat)
       this.chartAudio = new ChartAudio(undefined)
       this.beat = prevBeat
       EventHandler.emit("audioLoaded")
@@ -1062,14 +1098,12 @@ export class ChartManager {
         "Failed to load audio: couldn't find audio file " + musicPath,
         "error"
       )
-      const prevBeat = Math.max(0, this.beat)
       this.chartAudio = new ChartAudio(undefined)
       this.beat = prevBeat
       EventHandler.emit("audioLoaded")
       return
     }
     const audioFile = await audioHandle.getFile()
-    const prevBeat = Math.max(0, this.beat)
     this.chartAudio = new ChartAudio(
       await audioFile.arrayBuffer(),
       extname(audioFile.name)
