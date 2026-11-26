@@ -1,4 +1,4 @@
-import{aD as u,aE as Q,C as p,a3 as C,O as B,aF as E,a as N,a5 as r,T as a,a8 as y,B as v,l as D}from"./Simfile-C7NTitxe.js";import{A as f}from"./AnimatedSprite-BDuznAzq.js";import{l as H,s as T,r as I,B as g,H as h}from"./app.js";import{H as d}from"./HoldBody-Dbk1yNVF.js";const P="/smeditor/assets/frame-YdtqxpuN.png",Y="/smeditor/assets/parts-CcNv_Je6.png",Z=`45
+import{aD as u,aE as Q,C as p,a3 as C,O as B,aF as E,a as N,a5 as r,T as a,a8 as y,B as v,l as D}from"./Simfile-D4JgfinC.js";import{A as f}from"./AnimatedSprite-g9bFJUum.js";import{l as H,s as T,r as I,B as g,H as h}from"./app.js";import{H as d}from"./HoldBody-C6H9kN3K.js";const P="/smeditor/assets/frame-YdtqxpuN.png",Y="/smeditor/assets/parts-CcNv_Je6.png",Z=`45
 -16.0    0.0  0 0.75
 -11.31 -11.31 0 0.75
   0.0  -16.0  0 0.75
